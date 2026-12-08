@@ -30,7 +30,7 @@ public class FakeStoreProductResponseDTO {
         product.setTitle(this.title);
         product.setDescription(this.description);
         product.setImageUrl(this.image);
-        product.setPrice(Double.valueOf(this.price));
+        product.setPrice(this.price == null ? null : Double.valueOf(this.price));
 
         Category category1 = new Category();
         category1.setName(this.category);

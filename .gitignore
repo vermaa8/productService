@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+submission/*.zip
+submission/ProjectReport.pdf
+Scaler Neovarsity _ Academy Project Report Template (Backend Specialization).docx

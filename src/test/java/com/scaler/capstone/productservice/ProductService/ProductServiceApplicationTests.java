@@ -7,11 +7,14 @@ import com.scaler.capstone.productservice.ProductService.repositories.ProductRep
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.util.List;
 import java.util.Optional;
 
 @SpringBootTest
+@ActiveProfiles("test")
 class ProductServiceApplicationTests {
 
 	@Autowired
@@ -19,6 +22,13 @@ class ProductServiceApplicationTests {
 
 	@Autowired
 	private CategotyRepository categotyRepository;
+	@BeforeEach
+	void setUp() {
+		if (categotyRepository.findByName("apple").isEmpty()) {
+			categotyRepository.save(new Category("apple", null));
+		}
+	}
+
 	@Test
 	void contextLoads() {
 	}
